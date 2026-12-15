@@ -1,32 +1,28 @@
-# AI and Agent Access
+# AI, LLM & Automated Pipeline Access Guide
 
-Ionity Assets publishes explicit machine-readable discovery endpoints so agents do not need to scrape the visual directory.
+## Machine-Readable Endpoints
 
-## Canonical endpoints
+| Endpoint | URL |
+|---|---|
+| AI Entry Point (`llms.txt`) | https://ionity-global-pty-ltd.github.io/ionity-assets/llms.txt |
+| Complete Catalog (`assets.json`) | https://ionity-global-pty-ltd.github.io/ionity-assets/assets.json |
+| JSON Schema 2020-12 | https://ionity-global-pty-ltd.github.io/ionity-assets/assets.schema.json |
+| 35-Repo Provenance Manifest | https://ionity-global-pty-ltd.github.io/ionity-assets/metadata/ecosystem-registry.json |
+| XML Sitemap | https://ionity-global-pty-ltd.github.io/ionity-assets/sitemap.xml |
 
-- Catalog: https://ionity-global-pty-ltd.github.io/ionity-assets/assets.json
-- Schema: https://ionity-global-pty-ltd.github.io/ionity-assets/assets.schema.json
-- Agent guidance: https://ionity-global-pty-ltd.github.io/ionity-assets/llms.txt
-- Repository: https://github.com/Ionity-Global-Pty-Ltd/ionity-assets
+## JavaScript Example
 
-## Recommended agent workflow
-
-1. Fetch `assets.json`.
-2. Filter `assets` using `name`, `path`, `category`, or `format`.
-3. Prefer an exact filename or path match when one exists.
-4. Return `github_url` when a human should verify the selection.
-5. Use `raw_url` only when file bytes or direct embedding are required.
-6. State that licensing must be checked before reuse.
-
-## Example prompt
-
-```text
-Use the Ionity Assets catalog at
-https://ionity-global-pty-ltd.github.io/ionity-assets/assets.json.
-Find the official transparent Ionity Global logo, return its name,
-repository path, raw_url, and github_url, and do not invent missing metadata.
+```js
+const catalog = await fetch('https://ionity-global-pty-ltd.github.io/ionity-assets/assets.json').then(r => r.json());
+const svgLogos = catalog.assets.filter(a => a.collection === 'brand' && a.format === 'svg');
+console.log(svgLogos.map(a => a.pages_url));
 ```
 
-## Identity disambiguation
+## curl + jq Example
 
-In this repository, **Ionity** means Ionity Global (Pty) Ltd and its AEDI identity ecosystem. It does not mean or imply affiliation with the European EV charging company at ionity.com.
+```bash
+curl -s 'https://ionity-global-pty-ltd.github.io/ionity-assets/assets.json' | jq '.counts'
+```
+
+---
+*Ionity Global (Pty) Ltd · AEDI · Policy 986 AED · (c) 2018–2026 Antwerp Designs — All Rights Reserved — TM2 · [Hosted Directory](https://ionity-global-pty-ltd.github.io/ionity-assets/) · Not affiliated with ionity.com.*

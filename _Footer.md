@@ -1,0 +1,1 @@
+Ionity Global (Pty) Ltd · AEDI · Policy 986 AED · Building Tomorrow, Today. · [Hosted Directory](https://ionity-global-pty-ltd.github.io/ionity-assets/) · [ionity.today](https://www.ionity.today) · Not affiliated with ionity.com.

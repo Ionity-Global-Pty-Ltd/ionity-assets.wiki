@@ -1,7 +1,7 @@
 ### Ionity Global Assets Hub
 
 - [[Home]]
-- [[Repository-Ecosystem|Repository Ecosystem (35+ Repos)]]
+- [[Repository-Ecosystem|Repository Ecosystem (60 Repos)]]
 - [[Asset-Catalog|Asset Catalog & Folders]]
 - [[Brand-and-Licensing|Brand & Policy 986 AED]]
 - [[AI-and-Agent-Access|AI & Agent Access]]
